@@ -8,41 +8,41 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Hood Fade Dark Theme */
-    --background: 0 0% 7%;
-    --foreground: 0 0% 98%;
+    /* Hood Fade Dark Theme - Orange Accent */
+    --background: 0 0% 8%;
+    --foreground: 0 0% 96%;
 
     --card: 0 0% 10%;
-    --card-foreground: 0 0% 98%;
+    --card-foreground: 0 0% 96%;
 
     --popover: 0 0% 8%;
-    --popover-foreground: 0 0% 98%;
+    --popover-foreground: 0 0% 96%;
 
-    /* Gold accent color */
-    --primary: 43 74% 49%;
-    --primary-foreground: 0 0% 7%;
+    /* Orange accent color */
+    --primary: 24 100% 50%;
+    --primary-foreground: 0 0% 100%;
 
     --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary-foreground: 0 0% 96%;
 
     --muted: 0 0% 20%;
     --muted-foreground: 0 0% 65%;
 
-    --accent: 43 74% 49%;
-    --accent-foreground: 0 0% 7%;
+    --accent: 24 100% 50%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive-foreground: 0 0% 96%;
 
     --border: 0 0% 20%;
     --input: 0 0% 15%;
-    --ring: 43 74% 49%;
+    --ring: 24 100% 50%;
 
     --radius: 0.5rem;
 
     /* Gradients and effects */
-    --gradient-gold: linear-gradient(135deg, hsl(43, 74%, 49%), hsl(43, 74%, 60%));
-    --shadow-gold: 0 4px 20px hsl(43 74% 49% / 0.3);
+    --gradient-orange: linear-gradient(135deg, hsl(24, 100%, 50%), hsl(24, 100%, 60%));
+    --shadow-orange: 0 4px 20px hsl(24 100% 50% / 0.3);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
@@ -69,7 +69,7 @@ All colors MUST be HSL.
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-gold);
+    background-image: var(--gradient-orange);
   }
   
   .animate-fade-in {

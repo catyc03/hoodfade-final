@@ -30,10 +30,19 @@ const Booking = () => {
       return;
     }
 
+    // Format date and time for Bosnian locale (dd.MM.yyyy HH:mm)
+    const dateObj = new Date(formData.datetime);
+    const day = String(dateObj.getDate()).padStart(2, '0');
+    const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const year = dateObj.getFullYear();
+    const hours = String(dateObj.getHours()).padStart(2, '0');
+    const minutes = String(dateObj.getMinutes()).padStart(2, '0');
+    const formattedDateTime = `${day}.${month}.${year} u ${hours}:${minutes}h`;
+
     const message = `Zdravo! Želio bih rezervisati termin u Hood Fade salonu.%0AIme: ${encodeURIComponent(
       formData.name
     )}%0AUsluga: ${encodeURIComponent(formData.service)}%0ADatum i vrijeme: ${encodeURIComponent(
-      formData.datetime
+      formattedDateTime
     )}%0APoruka: ${encodeURIComponent(formData.message || "Nema dodatne poruke")}`;
 
     const whatsappUrl = `https://wa.me/38766363481?text=${message}`;
