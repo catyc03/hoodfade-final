@@ -43,7 +43,7 @@ const Contact = () => {
                 <div className="text-muted-foreground space-y-1">
                   <p>Ponedjeljak - Petak: 09:00 - 15:00</p>
                   <p>Subota: 09:00 - 18:00</p>
-                  <p>Nedjelja: Zatvoreno</p>
+                  <p>Vikend: Zatvoreno</p>
                 </div>
               </div>
             </div>
