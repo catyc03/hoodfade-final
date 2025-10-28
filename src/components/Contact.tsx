@@ -49,12 +49,7 @@ const Contact = () => {
             </div>
           </div>
 
-          <div className="h-96 rounded-lg overflow-hidden animate-fade-in">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2887.5!2d16.655840115237996!3d44.76986694955505!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDTCsDQ2JzExLjUiTiAxNsKwMzknMjEuMCJF!5e0!3m2!1sen!2sba!4v1234567890" width="100%" height="100%" style={{
-            border: 0,
-            filter: "invert(90%) hue-rotate(180deg)"
-          }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="Hood Fade Location" />
-          </div>
+          
         </div>
       </div>
     </section>;
