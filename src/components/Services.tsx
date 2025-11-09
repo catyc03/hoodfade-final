@@ -1,4 +1,7 @@
-import { Scissors, AlignJustify, Slash, Sparkles } from "lucide-react";
+import { Scissors } from "lucide-react";
+import TrimmerIcon from "./icons/TrimmerIcon";
+import RazorIcon from "./icons/RazorIcon";
+import CombIcon from "./icons/CombIcon";
 
 const services = [
   {
@@ -7,17 +10,17 @@ const services = [
     description: "Moderne frizure, clean fade od skin do mid fade, tapered cuts",
   },
   {
-    icon: AlignJustify,
+    icon: TrimmerIcon,
     title: "Uređivanje brade",
     description: "Precizno oblikovanje, trimovanje i njega brade",
   },
   {
-    icon: Slash,
+    icon: RazorIcon,
     title: "Klasično brijanje",
     description: "Tradicionalno brijanje sa toplim ručnikom i straight razor",
   },
   {
-    icon: Sparkles,
+    icon: CombIcon,
     title: "Styling",
     description: "Profesionalni styling sa premium proizvodima",
   },
