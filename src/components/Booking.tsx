@@ -18,32 +18,20 @@ const Booking = () => {
   const [formData, setFormData] = useState({
     name: "",
     service: "",
-    datetime: "",
     message: "",
   });
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     
-    if (!formData.name || !formData.service || !formData.datetime) {
+    if (!formData.name || !formData.service) {
       toast.error("Molimo popunite sva obavezna polja");
       return;
     }
 
-    // Format date and time for Bosnian locale (dd.MM.yyyy HH:mm)
-    const dateObj = new Date(formData.datetime);
-    const day = String(dateObj.getDate()).padStart(2, '0');
-    const month = String(dateObj.getMonth() + 1).padStart(2, '0');
-    const year = dateObj.getFullYear();
-    const hours = String(dateObj.getHours()).padStart(2, '0');
-    const minutes = String(dateObj.getMinutes()).padStart(2, '0');
-    const formattedDateTime = `${day}.${month}.${year} u ${hours}:${minutes}h`;
-
     const message = `Zdravo! Želio bih rezervisati termin u Hood Fade salonu.%0AIme: ${encodeURIComponent(
       formData.name
-    )}%0AUsluga: ${encodeURIComponent(formData.service)}%0ADatum i vrijeme: ${encodeURIComponent(
-      formattedDateTime
-    )}%0APoruka: ${encodeURIComponent(formData.message || "Nema dodatne poruke")}`;
+    )}%0AUsluga: ${encodeURIComponent(formData.service)}%0APoruka: ${encodeURIComponent(formData.message || "Nema dodatne poruke")}`;
 
     const whatsappUrl = `https://wa.me/38766363481?text=${message}`;
     window.open(whatsappUrl, "_blank");
@@ -89,18 +77,6 @@ const Booking = () => {
                 ))}
               </SelectContent>
             </Select>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="datetime">Datum i vrijeme *</Label>
-            <Input
-              id="datetime"
-              type="datetime-local"
-              value={formData.datetime}
-              onChange={(e) => setFormData({ ...formData, datetime: e.target.value })}
-              required
-              className="bg-background border-border"
-            />
           </div>
 
           <div className="space-y-2">

@@ -8,6 +8,9 @@ const Footer = () => {
         <p className="text-sm text-muted-foreground/70">
           © {new Date().getFullYear()} Hood Fade Barbershop. Sva prava zadržana.
         </p>
+        <p className="text-xs text-muted-foreground/50 mt-4">
+          By Meho Catic
+        </p>
       </div>
     </footer>
   );

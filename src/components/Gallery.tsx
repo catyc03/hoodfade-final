@@ -4,10 +4,10 @@ import gallery3 from "@/assets/gallery-3.jpg";
 import gallery4 from "@/assets/gallery-4.jpg";
 
 const images = [
-  { src: gallery1, alt: "Perfect fade haircut" },
-  { src: gallery2, alt: "Beard grooming service" },
-  { src: gallery3, alt: "Hair styling with pomade" },
-  { src: gallery4, alt: "Classic shave service" },
+  { src: gallery1, alt: "Profesionalno šišanje i fade u Hood Fade salonu" },
+  { src: gallery2, alt: "Precizno šišanje fade tehnikom" },
+  { src: gallery3, alt: "Moderan muški fade haircut" },
+  { src: gallery4, alt: "Kvalitetno šišanje sa oštrim linijama" },
 ];
 
 const Gallery = () => {
