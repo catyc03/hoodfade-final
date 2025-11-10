@@ -4,46 +4,58 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { toast } from "sonner";
+import blackTshirt from "@/assets/hoodfade-black-tshirt.png";
+import whiteTshirt from "@/assets/hoodfade-white-tshirt.png";
 
-const services = [
-  "Šišanje i fade",
-  "Uređivanje brade",
-  "Klasično brijanje",
-  "Styling",
-  "Komplet (Šišanje + brada)",
-];
+const sizes = ["XS", "S", "M", "L", "XL", "XXL"];
 
 const Booking = () => {
   const [formData, setFormData] = useState({
     name: "",
-    service: "",
+    color: "",
+    size: "",
+    quantity: "1",
     message: "",
   });
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     
-    if (!formData.name || !formData.service) {
+    if (!formData.name || !formData.color || !formData.size || !formData.quantity) {
       toast.error("Molimo popunite sva obavezna polja");
       return;
     }
 
-    const message = `Zdravo! Želio bih rezervisati termin u Hood Fade salonu.%0AIme: ${encodeURIComponent(
+    const message = `Nova narudžba Hood Fade majice 👕%0AIme i prezime: ${encodeURIComponent(
       formData.name
-    )}%0AUsluga: ${encodeURIComponent(formData.service)}%0APoruka: ${encodeURIComponent(formData.message || "Nema dodatne poruke")}`;
+    )}%0ABoja: ${encodeURIComponent(formData.color)}%0Aveličina: ${encodeURIComponent(
+      formData.size
+    )}%0AKoličina: ${encodeURIComponent(formData.quantity)}%0ANapomena: ${encodeURIComponent(
+      formData.message || "Nema dodatnih napomena"
+    )}`;
 
     const whatsappUrl = `https://wa.me/38766363481?text=${message}`;
     window.open(whatsappUrl, "_blank");
     
     toast.success("Preusmjeravamo vas na WhatsApp...");
+    
+    // Clear form
+    setFormData({
+      name: "",
+      color: "",
+      size: "",
+      quantity: "1",
+      message: "",
+    });
   };
 
   return (
     <section id="rezervacija" className="py-20 px-4 bg-background">
       <div className="container mx-auto max-w-2xl">
         <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 animate-slide-up">
-          Rezerviši <span className="text-gradient">termin</span>
+          Poruči svoju <span className="text-gradient">Hood Fade majicu</span>
         </h2>
         <form onSubmit={handleSubmit} className="space-y-6 bg-card p-8 rounded-lg animate-fade-in">
           <div className="space-y-2">
@@ -59,20 +71,68 @@ const Booking = () => {
             />
           </div>
 
+          <div className="space-y-4">
+            <Label>Boja majice *</Label>
+            <RadioGroup
+              value={formData.color}
+              onValueChange={(value) => setFormData({ ...formData, color: value })}
+              required
+              className="grid grid-cols-1 md:grid-cols-2 gap-4"
+            >
+              <div>
+                <RadioGroupItem
+                  value="Bijela majica"
+                  id="white"
+                  className="peer sr-only"
+                />
+                <Label
+                  htmlFor="white"
+                  className="flex flex-col items-center justify-center rounded-lg border-2 border-border bg-background p-4 hover:bg-muted cursor-pointer peer-data-[state=checked]:border-primary peer-data-[state=checked]:ring-2 peer-data-[state=checked]:ring-primary transition-all"
+                >
+                  <img
+                    src={whiteTshirt}
+                    alt="Bijela Hood Fade majica"
+                    className="w-full max-w-[200px] h-auto mb-3"
+                  />
+                  <span className="text-sm font-medium">Bijela majica</span>
+                </Label>
+              </div>
+
+              <div>
+                <RadioGroupItem
+                  value="Crna majica"
+                  id="black"
+                  className="peer sr-only"
+                />
+                <Label
+                  htmlFor="black"
+                  className="flex flex-col items-center justify-center rounded-lg border-2 border-border bg-background p-4 hover:bg-muted cursor-pointer peer-data-[state=checked]:border-primary peer-data-[state=checked]:ring-2 peer-data-[state=checked]:ring-primary transition-all"
+                >
+                  <img
+                    src={blackTshirt}
+                    alt="Crna Hood Fade majica"
+                    className="w-full max-w-[200px] h-auto mb-3"
+                  />
+                  <span className="text-sm font-medium">Crna majica</span>
+                </Label>
+              </div>
+            </RadioGroup>
+          </div>
+
           <div className="space-y-2">
-            <Label htmlFor="service">Usluga *</Label>
+            <Label htmlFor="size">Veličina majice *</Label>
             <Select
-              value={formData.service}
-              onValueChange={(value) => setFormData({ ...formData, service: value })}
+              value={formData.size}
+              onValueChange={(value) => setFormData({ ...formData, size: value })}
               required
             >
               <SelectTrigger className="bg-background border-border">
-                <SelectValue placeholder="Odaberite uslugu" />
+                <SelectValue placeholder="Odaberite veličinu" />
               </SelectTrigger>
               <SelectContent>
-                {services.map((service) => (
-                  <SelectItem key={service} value={service}>
-                    {service}
+                {sizes.map((size) => (
+                  <SelectItem key={size} value={size}>
+                    {size}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -80,10 +140,24 @@ const Booking = () => {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="message">Poruka</Label>
+            <Label htmlFor="quantity">Količina *</Label>
+            <Input
+              id="quantity"
+              type="number"
+              min="1"
+              placeholder="Unesite broj majica"
+              value={formData.quantity}
+              onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
+              required
+              className="bg-background border-border"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="message">Poruka / Dodatne napomene</Label>
             <Textarea
               id="message"
-              placeholder="Dodatne napomene..."
+              placeholder="Unesite dodatne napomene (npr. posebne želje...)"
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               className="bg-background border-border min-h-24"
@@ -94,7 +168,7 @@ const Booking = () => {
             type="submit"
             className="w-full bg-primary text-primary-foreground hover:bg-primary/90 text-lg py-6"
           >
-            Rezerviši termin
+            Pošalji narudžbu na WhatsApp
           </Button>
         </form>
       </div>
