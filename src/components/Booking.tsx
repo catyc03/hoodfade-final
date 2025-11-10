@@ -28,13 +28,16 @@ const Booking = () => {
       return;
     }
 
-    const message = `Nova narudžba Hood Fade majice 👕%0AIme i prezime: ${encodeURIComponent(
+    let message = `Nova narudžba Hood Fade majice 👕%0AIme i prezime: ${encodeURIComponent(
       formData.name
     )}%0ABoja: ${encodeURIComponent(formData.color)}%0Aveličina: ${encodeURIComponent(
       formData.size
-    )}%0AKoličina: ${encodeURIComponent(formData.quantity)}%0ANapomena: ${encodeURIComponent(
-      formData.message || "Nema dodatnih napomena"
-    )}`;
+    )}%0AKoličina: ${encodeURIComponent(formData.quantity)}`;
+
+    // Only add note if user entered text
+    if (formData.message.trim()) {
+      message += `%0ANapomena: ${encodeURIComponent(formData.message)}`;
+    }
 
     const whatsappUrl = `https://wa.me/38766363481?text=${message}`;
     window.open(whatsappUrl, "_blank");
@@ -57,7 +60,7 @@ const Booking = () => {
         <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 animate-slide-up">
           Poruči svoju <span className="text-gradient">Hood Fade majicu</span>
         </h2>
-        <form onSubmit={handleSubmit} className="space-y-6 bg-card p-8 rounded-lg animate-fade-in">
+        <form onSubmit={handleSubmit} className="space-y-6 bg-card p-4 sm:p-8 rounded-lg animate-fade-in">
           <div className="space-y-2">
             <Label htmlFor="name">Ime i prezime *</Label>
             <Input
@@ -67,7 +70,7 @@ const Booking = () => {
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               required
-              className="bg-background border-border"
+              className="bg-background border-border w-full"
             />
           </div>
 
@@ -77,7 +80,7 @@ const Booking = () => {
               value={formData.color}
               onValueChange={(value) => setFormData({ ...formData, color: value })}
               required
-              className="grid grid-cols-1 md:grid-cols-2 gap-4"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-4"
             >
               <div>
                 <RadioGroupItem
@@ -126,7 +129,7 @@ const Booking = () => {
               onValueChange={(value) => setFormData({ ...formData, size: value })}
               required
             >
-              <SelectTrigger className="bg-background border-border">
+              <SelectTrigger className="bg-background border-border w-full">
                 <SelectValue placeholder="Odaberite veličinu" />
               </SelectTrigger>
               <SelectContent>
@@ -149,7 +152,7 @@ const Booking = () => {
               value={formData.quantity}
               onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
               required
-              className="bg-background border-border"
+              className="bg-background border-border w-full"
             />
           </div>
 
@@ -160,15 +163,15 @@ const Booking = () => {
               placeholder="Unesite dodatne napomene (npr. posebne želje...)"
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              className="bg-background border-border min-h-24"
+              className="bg-background border-border min-h-24 w-full"
             />
           </div>
 
           <Button
             type="submit"
-            className="w-full bg-primary text-primary-foreground hover:bg-primary/90 text-lg py-6"
+            className="w-full bg-primary text-primary-foreground hover:bg-primary/90 text-base sm:text-lg py-6 px-4"
           >
-            Pošalji narudžbu na WhatsApp
+            <span className="break-words text-center">Pošalji narudžbu na WhatsApp</span>
           </Button>
         </form>
       </div>
