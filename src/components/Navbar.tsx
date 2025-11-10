@@ -48,9 +48,7 @@ const Navbar = () => {
           }} href={link.href} className="text-foreground hover:text-primary transition-colors cursor-pointer">
                 {link.label}
               </a>)}
-            <Button onClick={() => scrollToSection("#rezervacija")} variant="default" className="bg-primary text-primary-foreground hover:bg-primary/90">
-              Rezerviši termin
-            </Button>
+            <Button onClick={() => scrollToSection("#rezervacija")} variant="default" className="bg-primary text-primary-foreground hover:bg-primary/90">Poruči majicu</Button>
           </div>
 
           {/* Mobile Menu Button */}
