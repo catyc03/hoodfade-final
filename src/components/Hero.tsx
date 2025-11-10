@@ -1,25 +1,18 @@
 import { Button } from "@/components/ui/button";
 import heroBg from "@/assets/hero-bg.jpg";
-
 const Hero = () => {
   const scrollToBooking = () => {
     const element = document.querySelector("#rezervacija");
-    element?.scrollIntoView({ behavior: "smooth" });
+    element?.scrollIntoView({
+      behavior: "smooth"
+    });
   };
-
-  return (
-    <section
-      id="hero"
-      className="relative h-screen flex items-center justify-center overflow-hidden"
-    >
-      <div
-        className="absolute inset-0 z-0"
-        style={{
-          backgroundImage: `url(${heroBg})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
+  return <section id="hero" className="relative h-screen flex items-center justify-center overflow-hidden">
+      <div className="absolute inset-0 z-0" style={{
+      backgroundImage: `url(${heroBg})`,
+      backgroundSize: "cover",
+      backgroundPosition: "center"
+    }}>
         <div className="absolute inset-0 bg-black/70" />
       </div>
 
@@ -34,16 +27,8 @@ const Hero = () => {
         <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto">
           Dobrodošli u Hood Fade – tvoj prostor za profesionalno šišanje, fade i styling
         </p>
-        <Button
-          onClick={scrollToBooking}
-          size="lg"
-          className="bg-primary text-primary-foreground hover:bg-primary/90 text-lg px-8 py-6"
-        >
-          Rezerviši termin
-        </Button>
+        <Button onClick={scrollToBooking} size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 text-lg px-8 py-6">Poruči majicu</Button>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Hero;
