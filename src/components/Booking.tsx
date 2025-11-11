@@ -95,7 +95,7 @@ const Booking = () => {
                   <img
                     src={whiteTshirt}
                     alt="Bijela Hood Fade majica"
-                    className="w-full max-w-[200px] h-auto mb-3 transition-all duration-300 [filter:drop-shadow(0_0_2px_#ff6600)_drop-shadow(0_0_8px_rgba(255,102,0,0.3))] peer-data-[state=checked]:[filter:drop-shadow(0_0_2px_#ffa64d)_drop-shadow(0_0_12px_rgba(255,166,77,0.5))]"
+                    className="w-full max-w-[200px] h-auto mb-3"
                   />
                   <span className="text-sm font-medium">Bijela majica</span>
                 </Label>
@@ -114,7 +114,7 @@ const Booking = () => {
                   <img
                     src={blackTshirt}
                     alt="Crna Hood Fade majica"
-                    className="w-full max-w-[200px] h-auto mb-3 transition-all duration-300 [filter:drop-shadow(0_0_2px_#ff6600)_drop-shadow(0_0_8px_rgba(255,102,0,0.3))] peer-data-[state=checked]:[filter:drop-shadow(0_0_2px_#ffa64d)_drop-shadow(0_0_12px_rgba(255,166,77,0.5))]"
+                    className="w-full max-w-[200px] h-auto mb-3"
                   />
                   <span className="text-sm font-medium">Crna majica</span>
                 </Label>
